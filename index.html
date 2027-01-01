@@ -2,219 +2,820 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frontend System Design — Interactive Roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Fullstack Developer Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#0b1020;--panel:#121a2e;--panel2:#17223a;--text:#edf2ff;--muted:#9aa8c2;--line:#263451;--accent:#8b9cff;--green:#43d6a0;--orange:#ffbf69;--shadow:0 16px 40px #0003}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1b2850 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input{font:inherit}.wrap{max-width:1200px;margin:auto;padding:36px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.top h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:7px 0}.sub{color:var(--muted);max-width:720px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:12px;white-space:nowrap}
-.stats{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:13px;margin:26px 0}.card,.section{background:linear-gradient(145deg,#16213a,#111a2d);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.card{padding:18px}.progress-card{grid-row:span 1}.stat-label{font-size:12px;color:var(--muted);font-weight:650}.stat-value{font-size:27px;font-weight:800;margin-top:4px;letter-spacing:-.03em}.bar{height:9px;background:#263451;border-radius:99px;overflow:hidden;margin-top:14px}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#778cff,#43d6a0);border-radius:99px;transition:width .25s}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:24px 0}.search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px 14px;outline:none}.search:focus{border-color:var(--accent)}.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;font-weight:650}.btn:hover{border-color:var(--accent)}.btn.primary{background:#6579f5;border-color:#6579f5}.btn.danger{color:#ffb5b5}.hint{color:var(--muted);font-size:12px;margin-left:auto}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.section{overflow:hidden}.section-head{display:flex;align-items:center;gap:13px;padding:17px 18px;cursor:pointer;user-select:none}.num{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#27345a;color:#c4ceff;font-weight:800;flex:none}.section-title{font-weight:800;font-size:16px}.section-meta{font-size:12px;color:var(--muted);margin-top:2px}.section-progress{margin-left:auto;text-align:right;color:var(--muted);font-size:12px;white-space:nowrap}.chev{color:var(--muted);margin-left:8px;transition:transform .2s}.section.open .chev{transform:rotate(180deg)}.section-body{display:none;padding:0 17px 15px}.section.open .section-body{display:block}.topic{display:flex;gap:11px;padding:11px 2px;border-top:1px solid #ffffff0d;align-items:flex-start}.topic input{appearance:none;width:18px;height:18px;border:1.5px solid #62708e;border-radius:6px;margin:2px 0 0;flex:none;cursor:pointer;background:transparent}.topic input:checked{background:var(--green);border-color:var(--green)}.topic input:checked:after{content:"✓";display:block;color:#08251b;font-size:13px;font-weight:900;text-align:center;line-height:16px}.topic-main{min-width:0;flex:1}.topic-name{font-weight:650}.topic.done .topic-name{color:#91a0b9;text-decoration:line-through}.topic-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}.topic-links a{font-size:11px;color:#b9c5ff;text-decoration:none;border:1px solid #34436a;border-radius:6px;padding:2px 7px}.topic-links a:hover{background:#28365b}.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}.footer{color:var(--muted);font-size:12px;margin-top:22px;text-align:center}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#1c2b43;border:1px solid var(--line);padding:10px 15px;border-radius:10px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.hint{width:100%;margin-left:0}}@media(max-width:430px){.wrap{padding:24px 13px 50px}.stats{gap:8px}.card{padding:13px}.stat-value{font-size:23px}}
+:root{--bg:#fff;--side:#eef2f6;--ink:#14213d;--soft:#55627a;--rule:#d5dce6;--line:#2445d6}
+body.fe{--line:#b81d5b}
+:root{--card:#fff;--hover:#e1e7ef;--on:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111a2c;--side:#0c1322;--ink:#e6ecf7;--soft:#9eabc4;--rule:#27344d;--card:#192439;--hover:#1c2940;--on:#0c1322;--line:#8ea2ff}
+:root[data-theme=dark] body.fe{--line:#ff7fad}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}a{color:var(--line);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid var(--rule)}
+h1{font-size:20px;font-weight:800;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{--c:#2445d6;border:2px solid var(--c);background:#fff;border-radius:99px;padding:7px 18px;cursor:pointer;font-weight:600}
+.tab#tab-fe{--c:#b81d5b}
+.tab[aria-selected=true]{background:var(--c);color:#fff}
+.tab span{font-weight:400;margin-left:10px}
+.shell{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:calc(100vh - 75px)}
+aside{background:var(--side);padding:22px 18px}
+#stops{list-style:none;margin:0;padding:0}
+#stops li{position:relative}
+#stops li:not(:last-child)::after{content:"";position:absolute;left:18px;top:32px;bottom:-12px;width:6px;background:#c3ccda}
+#stops li.full:not(:last-child)::after{background:var(--line)}
+.stop{position:relative;z-index:1;display:grid;grid-template-columns:22px 1fr auto;gap:12px;width:100%;text-align:left;border:0;background:none;padding:11px 10px;border-radius:10px;cursor:pointer;line-height:1.3}
+.stop:hover{background:#e1e7ef}.stop[aria-current=true]{background:#fff;font-weight:800}
+.dot{width:22px;height:22px;border-radius:50%;border:5px solid var(--line);background:#fff}
+.full .dot{background:var(--line)}.part .dot{background:linear-gradient(90deg,var(--line) 50%,#fff 50%)}
+.stop small{color:var(--soft);font-weight:400;font-size:13px}
+main{padding:32px clamp(18px,5vw,64px) 60px;max-width:900px;width:100%}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.15;font-weight:800;margin:0 0 6px}
+h3{font-size:18px;font-weight:800;margin:32px 0 4px}
+.muted{color:var(--soft)}
+.bar{height:10px;background:var(--side);border-radius:9px;overflow:hidden;margin:18px 0 6px}.bar i{display:block;height:100%;background:var(--line);transition:width .25s}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:20px}
+.search{flex:1;min-width:200px;border:1px solid #9aa6ba;border-radius:8px;padding:9px 12px;background:#fff}
+.toggle{display:flex;gap:8px;align-items:center;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--line);margin:2px 0 0}
+.topic{display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--rule);padding:12px 0}
+.topic label{display:flex;gap:14px;flex:1;min-width:0;cursor:pointer}
+.topic.done label span{color:var(--soft);text-decoration:line-through}
+.topic a{font-size:14px;white-space:nowrap}
+.new{font-size:12px;font-weight:600;color:var(--line);border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-left:8px;display:inline-block}
+.note{color:var(--soft);font-size:15px}
+.project{margin-top:18px;padding:4px 0 4px 18px;border-left:6px solid var(--line)}
+.arch{white-space:pre;overflow-x:auto;font:13px/1.6 ui-monospace,monospace;background:var(--side);border-radius:8px;padding:14px;margin:10px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--side)}
+footer{margin-top:48px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px}
+footer .toolbar{margin:0 0 10px}
+.link{border:0;background:none;padding:0;text-decoration:underline;cursor:pointer}
+select{border:1px solid #9aa6ba;border-radius:6px;padding:4px 6px;background:#fff}
+#msg{color:var(--line);font-weight:600}
+@media(max-width:760px){header{padding:14px 16px}.shell{display:block}aside{max-height:250px;overflow:auto;padding:12px}main{padding-top:24px}.topic{flex-wrap:wrap}.topic a{margin-left:34px}.topic label{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header{position:sticky;top:0;z-index:5;background:var(--bg)}
+.tab,.tab#tab-fe,.btn,.search,select{background:var(--card)}
+.tab[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.stop:hover{background:var(--hover)}.stop[aria-current=true]{background:var(--card)}.dot{background:var(--card)}
+.part .dot{background:linear-gradient(90deg,var(--line) 50%,var(--card) 50%)}.full .dot{background:var(--line)}
+aside{position:sticky;top:75px;align-self:start;height:calc(100vh - 75px);overflow:auto}
+main{margin:0 auto}
+.next{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.next strong{display:block;font-size:19px;line-height:1.35}.next>div:first-child{flex:1;min-width:220px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn.solid{background:var(--line);border-color:var(--line);color:var(--on)}
+details.week{border:1px solid var(--rule);border-radius:12px;margin-top:16px;padding:0 16px}
+details.week>summary{display:flex;gap:12px;align-items:center;cursor:pointer;padding:14px 0;font-weight:800;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;flex:none;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+summary span:first-of-type{flex:1}summary small{font-weight:400;font-size:14px;color:var(--soft);white-space:nowrap}
+summary small.complete{color:var(--line);font-weight:800}
+.week .topic:last-of-type{border-bottom:0}
+.week>.link{margin:6px 0 14px;font-size:14px;color:var(--line)}
+.topic:hover label span{color:var(--line)}
+.project{background:var(--side);border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:16px}
+#menu{display:none}
+.head-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sync-btn{display:inline-flex;align-items:center;gap:8px}
+.sync-dot{width:9px;height:9px;border-radius:50%;background:var(--soft);flex:none}
+.sync-dot.synced{background:#16a34a}
+.sync-dot.syncing{background:var(--line);animation:pulse 1s ease-in-out infinite}
+.sync-dot.error{background:#dc2626}
+.sync-dot.pending{background:#d97706}
+@keyframes pulse{50%{opacity:.35}}
+dialog.sync-dialog{background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:16px;padding:24px;max-width:480px;width:calc(100% - 32px);box-shadow:0 20px 50px #0004}
+dialog.sync-dialog::backdrop{background:#0b122488;backdrop-filter:blur(2px)}
+.sync-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.sync-head h3{margin:0;font-size:20px}
+.sync-status{display:flex;align-items:center;gap:8px;font-size:14px;padding:10px 12px;border-radius:10px;background:var(--side);margin:12px 0;word-break:break-word}
+.sync-status.error{color:#dc2626}
+:root[data-theme=dark] .sync-status.error{color:#f87171}
+.sync-steps{margin:12px 0 16px;padding-left:20px;font-size:14px;color:var(--soft)}
+.sync-steps li{margin:4px 0}
+.sync-field{display:block;margin:12px 0}
+.sync-field span{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.sync-field input{width:100%;border:1px solid var(--rule);border-radius:8px;padding:9px 12px;background:var(--bg);color:var(--ink)}
+.sync-field input:focus{border-color:var(--line)}
+.sync-adv{margin:10px 0 14px;font-size:14px}
+.sync-adv summary{cursor:pointer;color:var(--soft);font-weight:600}
+.sync-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.sync-note{font-size:12px;color:var(--soft);margin:14px 0 0;line-height:1.45}
+.btn.danger{border-color:#dc2626;color:#dc2626}
+:root[data-theme=dark] .btn.danger{border-color:#f87171;color:#f87171}
+.btn.danger:hover{background:#dc262614}
+.btn.solid:hover{filter:brightness(1.08);background:var(--line)}
+@media(max-width:760px){header{position:static}aside{position:static;height:auto;max-height:none;overflow:visible}#menu{display:block;width:100%}aside nav{display:none;margin-top:10px}aside.open nav{display:block}}
+:root[data-theme=dark] #stops li:not(.full)::after{background:#33415e}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div><div class="eyebrow">Learning workspace · 60-day plan</div><h1>Frontend System Design</h1><div class="sub">A practical, topic-by-topic roadmap based on the Namaste Frontend System Design curriculum. Track your learning, revisit resources, and keep your progress saved in this browser.</div></div>
-    <div class="pill">12 modules · curated resources</div>
-  </header>
-  <section class="stats">
-    <div class="card progress-card"><div class="stat-label">Overall progress</div><div class="stat-value"><span id="percent">0%</span></div><div class="bar"><div id="progressBar"></div></div><div class="stat-label" style="margin-top:9px"><span id="progressText">0 of 0 topics completed</span></div></div>
-    <div class="card"><div class="stat-label">Completed</div><div class="stat-value" id="doneCount">0</div></div>
-    <div class="card"><div class="stat-label">Pending</div><div class="stat-value" id="pendingCount">0</div></div>
-    <div class="card"><div class="stat-label">Modules</div><div class="stat-value">12</div></div>
-  </section>
-  <div class="toolbar">
-    <input id="search" class="search" type="search" placeholder="Search topics or modules…" aria-label="Search topics or modules">
-    <button class="btn" id="pendingBtn">Show pending only</button>
-    <button class="btn" id="expandBtn">Expand all</button>
-    <button class="btn" id="markBtn">Mark all done</button>
-    <button class="btn danger" id="resetBtn">Reset progress</button>
-    <span class="hint">Progress is saved locally in this browser.</span>
+<header>
+  <h1>AI Fullstack Developer Roadmap</h1>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="head-actions">
+    <button class="btn sync-btn" id="syncOpen" aria-haspopup="dialog"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">Sync</span></button>
+    <button class="btn" id="theme"></button>
   </div>
-  <main class="grid" id="roadmap"></main>
-  <div class="footer">Tip: complete the concepts first, then implement the LLD components and explain the HLD trade-offs out loud.</div>
+</header>
+<div class="shell">
+  <aside id="side"><button class="btn" id="menu" aria-expanded="false">Show modules</button><nav aria-label="Modules"><ol id="stops"></ol></nav></aside>
+  <main>
+    <div><strong id="allPct"></strong> overall, <span id="allCount"></span>. <span class="muted" id="eta"></span></div>
+    <div class="bar"><i id="allBar"></i></div>
+    <div class="next" id="next"></div>
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="Search this track (press /)" aria-label="Search this track">
+      <label class="toggle"><input type="checkbox" id="pending">Pending only</label>
+    </div>
+    <div id="msg" role="status"></div>
+    <div id="view" style="margin-top:28px"></div>
+    <footer>
+      <div class="toolbar">
+        <label>Study pace <select id="pace"><option value="1">1 h/day</option><option value="1.5">1.5 h/day</option><option value="2">2 h/day</option><option value="3">3 h/day</option></select></label>
+        <button class="link" id="export">Export progress</button>
+        <button class="link" id="importBtn">Import progress</button>
+        <button class="link" id="reset">Reset this track</button>
+        <input type="file" id="file" accept="application/json,.json" hidden>
+      </div>
+      <div class="muted" id="storageHint">Progress is saved in this browser. Connect Sync to keep it across incognito and other devices. Topics marked New were added to your original roadmaps.</div>
+    </footer>
+  </main>
 </div>
-<div class="toast" id="toast" role="status"></div>
+<dialog class="sync-dialog" id="syncDialog" aria-labelledby="syncTitle">
+  <div class="sync-head">
+    <h3 id="syncTitle">Cloud Sync · GitHub Gist</h3>
+    <button class="link" id="syncClose" type="button" aria-label="Close sync settings">Close</button>
+  </div>
+  <div class="sync-status" id="syncStatusBox" role="status">
+    <span class="sync-dot" id="syncDialogDot"></span>
+    <span id="syncStatusText">Not connected. Using this browser only.</span>
+  </div>
+  <div id="syncConnected" hidden>
+    <p class="note" style="margin:8px 0">Private Gist: <a id="syncGistLink" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+    <div class="sync-row">
+      <button class="btn solid" id="syncNow" type="button">Sync now</button>
+      <button class="btn danger" id="syncDisconnect" type="button">Disconnect</button>
+    </div>
+    <details class="sync-adv" style="margin-top:16px">
+      <summary>Change token or Gist ID</summary>
+      <div id="syncUpdateSlot"></div>
+    </details>
+  </div>
+  <form id="syncForm">
+    <ol class="sync-steps" id="syncSteps">
+      <li><a href="https://github.com/settings/tokens/new?scopes=gist&description=AI+Fullstack+Roadmap+Sync" target="_blank" rel="noopener noreferrer">Create a GitHub token</a> with the <strong>gist</strong> scope (or fine-grained: <strong>Gists → Read and write</strong>).</li>
+      <li>Copy the token and paste it below.</li>
+      <li>Your private Gist is found or created automatically—use the same token in incognito or on any other device.</li>
+    </ol>
+    <label class="sync-field">
+      <span>GitHub Personal Access Token</span>
+      <input type="password" id="syncTokenInput" placeholder="ghp_... or github_pat_..." autocomplete="off" spellcheck="false" required>
+    </label>
+    <details class="sync-adv">
+      <summary>Advanced (optional Gist ID)</summary>
+      <label class="sync-field">
+        <span>Gist ID (leave blank to auto-detect)</span>
+        <input type="text" id="syncGistInput" placeholder="e.g. a1b2c3d4e5f6..." autocomplete="off" spellcheck="false">
+      </label>
+    </details>
+    <div class="sync-row">
+      <button class="btn solid" id="syncConnect" type="submit">Connect &amp; Sync</button>
+    </div>
+  </form>
+  <p class="sync-note">Your token stays only in this browser and is sent only to <code>api.github.com</code>. It is never stored in your Gist or exported JSON. In incognito, paste it once to pull and keep your progress synced.</p>
+</dialog>
 <script>
-const modules = [
-{title:"Networking",days:"Days 1–5",topics:[
-["How the web works","https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website"],
-["Communication protocols: HTTP, HTTPS, TCP, UDP","https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"],
-["REST APIs","https://restfulapi.net/"],
-["GraphQL","https://graphql.org/learn/"],
-["gRPC","https://grpc.io/docs/what-is-grpc/introduction/"]
-]},
-{title:"Communication",days:"Days 6–9",topics:[
-["Client-server communication overview","https://developer.mozilla.org/en-US/docs/Web/HTTP"],
-["Short polling","https://javascript.info/settimeout-setinterval"],
-["Long polling","https://javascript.info/long-polling"],
-["WebSockets","https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"],
-["Server-Sent Events (SSE)","https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"],
-["Webhooks","https://docs.github.com/en/webhooks/about-webhooks"]
-]},
-{title:"Security",days:"Days 10–15",topics:[
-["Web security overview","https://developer.mozilla.org/en-US/docs/Web/Security"],
-["Cross-site scripting (XSS)","https://owasp.org/www-community/attacks/xss/"],
-["Iframe security and clickjacking protection","https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe"],
-["Security headers","https://owasp.org/www-project-secure-headers/"],
-["Client-side security","https://developer.mozilla.org/en-US/docs/Web/Security"],
-["HTTPS and TLS","https://developer.mozilla.org/en-US/docs/Glossary/HTTPS"],
-["Dependency security","https://docs.npmjs.com/auditing-package-dependencies-for-security-vulnerabilities"],
-["Compliance and privacy basics","https://owasp.org/www-project-top-ten/"],
-["Input validation and sanitization","https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"],
-["Server-side request forgery (SSRF)","https://owasp.org/www-community/attacks/Server_Side_Request_Forgery"],
-["Server-side JavaScript injection","https://owasp.org/www-community/attacks/Code_Injection"],
-["Permissions-Policy","https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy"],
-["Subresource Integrity (SRI)","https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"],
-["CORS","https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS"],
-["CSRF","https://owasp.org/www-community/attacks/csrf"]
-]},
-{title:"Testing",days:"Days 16–19",topics:[
-["Testing overview and testing pyramid","https://martinfowler.com/articles/practical-test-pyramid.html"],
-["Unit and integration testing","https://vitest.dev/guide/"],
-["End-to-end testing and automation","https://playwright.dev/docs/intro"],
-["A/B testing","https://www.optimizely.com/optimization-glossary/ab-testing/"],
-["Performance testing","https://web.dev/articles/lighthouse-performance"],
-["Test-driven development (TDD)","https://martinfowler.com/bliki/TestDrivenDevelopment.html"],
-["Security testing","https://owasp.org/www-project-web-security-testing-guide/"],
-["React component testing","https://testing-library.com/docs/react-testing-library/intro/"]
-]},
-{title:"Performance",days:"Days 20–24",topics:[
-["Frontend performance overview","https://web.dev/learn/performance"],
-["Why performance matters: Core Web Vitals","https://web.dev/articles/vitals"],
-["Performance monitoring","https://web.dev/articles/user-centric-performance-metrics"],
-["Performance tools: Lighthouse and DevTools","https://developer.chrome.com/docs/devtools/performance/overview"],
-["Network optimization","https://web.dev/learn/performance/resource-hints"],
-["Rendering patterns: CSR, SSR, SSG, ISR","https://www.patterns.dev/"],
-["Build optimization: splitting, tree shaking, minification","https://vite.dev/guide/build"]
-]},
-{title:"Database & Caching",days:"Days 25–30",topics:[
-["Browser storage overview","https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"],
-["Local storage, session storage and cookies","https://developer.mozilla.org/en-US/docs/Web/API/Storage"],
-["IndexedDB","https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API"],
-["Database normalization concepts","https://www.postgresql.org/docs/current/ddl-constraints.html"],
-["HTTP caching and cache-control","https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"],
-["Service Worker caching","https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers"],
-["API caching and cache invalidation","https://tanstack.com/query/latest/docs/framework/react/guides/caching"],
-["Frontend state management","https://react.dev/learn/managing-state"]
-]},
-{title:"Logging & Monitoring",days:"Days 31–33",topics:[
-["Logging and monitoring overview","https://opentelemetry.io/docs/concepts/observability-primer/"],
-["Telemetry: logs, metrics and traces","https://opentelemetry.io/docs/concepts/signals/"],
-["Alerting and monitoring strategy","https://sre.google/sre-book/monitoring-distributed-systems/"],
-["Debugging and fixing production issues","https://developer.chrome.com/docs/devtools/"]
-]},
-{title:"Accessibility",days:"Days 34–36",topics:[
-["Accessibility fundamentals and WCAG","https://www.w3.org/WAI/fundamentals/accessibility-intro/"],
-["Keyboard accessibility","https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"],
-["Screen readers and semantic HTML","https://www.w3.org/WAI/tutorials/"],
-["Focus management","https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/"],
-["Color contrast","https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"],
-["Accessibility testing tools","https://www.deque.com/axe/"],
-["Fixing common accessibility issues","https://web.dev/learn/accessibility"]
-]},
-{title:"Offline Support",days:"Days 37–39",topics:[
-["Service Workers","https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API"],
-["Progressive Web Apps (PWAs)","https://web.dev/learn/pwa"]
-]},
-{title:"Low-Level Design (LLD)",days:"Days 40–46",topics:[
-["Component design principles","https://react.dev/learn/thinking-in-react"],
-["Config-driven UI","https://www.patterns.dev/"],
-["Shimmer and skeleton loading UI","https://www.nngroup.com/articles/skeleton-screens/"],
-["Routing and protected routes","https://reactrouter.com/start/framework/routing"],
-["State management patterns","https://redux.js.org/usage/"],
-["Internationalization (i18n)","https://www.i18next.com/"],
-["Infinite scroll","https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"],
-["Accordion component","https://www.w3.org/WAI/ARIA/apg/patterns/accordion/"],
-["Reddit-style nested comments","https://www.patterns.dev/"],
-["Image slider / carousel","https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"],
-["Pagination: concepts and UI","https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Link"],
-["Pagination: implementation and edge cases","https://tanstack.com/query/latest/docs/framework/react/guides/paginated-queries"],
-["Real-time updates in UI","https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"],
-["YouTube live chat UI","https://www.patterns.dev/"],
-["Autocomplete and search bar","https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/combobox_role"]
-]},
-{title:"High-Level Design (HLD)",days:"Days 47–56",topics:[
-["HLD fundamentals: requirements, scale and trade-offs","https://github.com/donnemartin/system-design-primer"],
-["Design Instagram","https://github.com/donnemartin/system-design-primer"],
-["Design an e-commerce frontend","https://www.patterns.dev/"],
-["Design a news / social feed","https://www.patterns.dev/"],
-["Design Netflix","https://github.com/donnemartin/system-design-primer"],
-["Design Spotify","https://github.com/donnemartin/system-design-primer"],
-["Design live commentary / live scores UI","https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"],
-["Design an email client","https://www.patterns.dev/"],
-["Design Excalidraw / collaborative canvas","https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"],
-["Design an analytics dashboard","https://web.dev/articles/vitals"],
-["Design Google Docs / collaborative editor","https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"],
-["Design Google Sheets / large data grid","https://web.dev/articles/virtualize-long-lists-react-window"],
-["Microfrontend architecture","https://martinfowler.com/articles/micro-frontends.html"],
-["Design a Kanban board","https://react.dev/learn"]
-]},
-{title:"Bonus Concepts & Revision",days:"Days 57–60",topics:[
-["Real DOM vs Virtual DOM","https://react.dev/learn/preserving-and-resetting-state"],
-["Real DOM vs Shadow DOM","https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM"],
-["Minification vs compression","https://web.dev/articles/reduce-network-payloads-using-text-compression"],
-["SPA vs MPA","https://developer.mozilla.org/en-US/docs/Glossary/SPA"],
-["Tree shaking vs dead-code elimination","https://webpack.js.org/guides/tree-shaking/"],
-["Webpage rendering cycle","https://web.dev/articles/critical-rendering-path"],
-["Reflow and repaint","https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing"],
-["HTML parsing vs CSS parsing","https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"],
-["DOM vs BOM","https://developer.mozilla.org/en-US/docs/Web/API/Window"],
-["CSS positioning","https://developer.mozilla.org/en-US/docs/Web/CSS/position"]
-]}
-];
+const DATA = [{"key": "ai", "name": "AI Fullstack Engineering", "sub": "12+ weeks", "hours": 200, "phases": [{"id": "phase1", "title": "LLM fundamentals and application development", "when": "Weeks 1–2", "desc": "Understand how to integrate LLMs into real software applications.", "groups": [{"title": "Week 1 · LLM fundamentals", "topics": [{"id": "ai:0", "t": "What are Large Language Models?"}, {"id": "ai:1", "t": "How transformers work — high-level understanding"}, {"id": "ai:2", "t": "Tokens and tokenisation"}, {"id": "ai:3", "t": "Context windows and context limits"}, {"id": "ai:4", "t": "Temperature and model parameters"}, {"id": "ai:5", "t": "System prompts, developer instructions and user prompts"}, {"id": "ai:6", "t": "Hallucinations and model limitations"}, {"id": "ai:7", "t": "Model selection and trade-offs"}, {"id": "ai:8", "t": "LLM APIs and authentication"}], "note": "You do not need to implement a transformer from scratch. Understand enough to make good engineering decisions."}, {"title": "Week 2 · LLM application development", "topics": [{"id": "ai:9", "t": "Calling LLM APIs from Python"}, {"id": "ai:10", "t": "OpenAI SDK and model integration"}, {"id": "ai:11", "t": "Prompt engineering"}, {"id": "ai:12", "t": "Structured outputs and JSON schemas"}, {"id": "ai:13", "t": "Streaming responses"}, {"id": "ai:14", "t": "Function calling and tool calling"}, {"id": "ai:15", "t": "Error handling, retries and rate limits"}, {"id": "ai:16", "t": "Token usage and cost calculation"}, {"id": "ai:17", "t": "Conversation history"}, {"id": "ai:new-responses-api-vs-chat-completions", "t": "Responses API vs Chat Completions", "isNew": true, "url": "https://developers.openai.com/docs/guides/migrate-to-responses"}, {"id": "ai:new-provider-agnostic-model-layer-swap-openai-claude-gemini", "t": "Provider-agnostic model layer (swap OpenAI, Claude, Gemini)", "isNew": true}, {"id": "ai:new-starter-evals-10-20-test-prompts-you-rerun-after-every-change", "t": "Starter evals: 10–20 test prompts you rerun after every change", "isNew": true}], "project": "Project 1 · AI chatbot: Build a chatbot using React + FastAPI. • Chat interface and streaming responses • Conversation history and multiple conversations • System prompt configuration • Loading/error states and backend API integration Milestone: build an LLM-powered application without depending on LangChain."}, {"title": "Frontend AI UX (your advantage)", "topics": [{"id": "ai:new-render-streaming-markdown-and-code-blocks-safely", "t": "Render streaming Markdown and code blocks safely", "isNew": true}, {"id": "ai:new-stop-retry-and-regenerate-abortcontroller", "t": "Stop, retry and regenerate (AbortController)", "isNew": true, "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"}, {"id": "ai:new-vercel-ai-sdk-usechat-in-react", "t": "Vercel AI SDK: useChat in React", "isNew": true, "url": "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot"}, {"id": "ai:new-tool-call-citation-and-approval-ui-states", "t": "Tool-call, citation and approval UI states", "isNew": true}]}, {"title": "AI-assisted development (practise all 12 weeks)", "topics": [{"id": "ai:new-work-with-a-coding-agent-plan-implement-verify", "t": "Work with a coding agent: plan, implement, verify", "isNew": true, "url": "https://code.claude.com/docs/en/how-claude-code-works"}, {"id": "ai:new-write-clear-specs-and-project-context-files", "t": "Write clear specs and project context files", "isNew": true}, {"id": "ai:new-review-ai-generated-code-for-bugs-and-security", "t": "Review AI-generated code for bugs and security", "isNew": true}, {"id": "ai:new-use-tests-to-check-what-the-agent-produced", "t": "Use tests to check what the agent produced", "isNew": true}]}]}, {"id": "phase2", "title": "FastAPI for AI applications", "when": "Weeks 3–4", "desc": "Make FastAPI your primary backend framework and learn backend concepts in the context of AI products.", "groups": [{"title": "Week 3 · FastAPI essentials", "topics": [{"id": "ai:18", "t": "Python syntax revision (2–3 hours only)"}, {"id": "ai:19", "t": "FastAPI routing and HTTP methods"}, {"id": "ai:20", "t": "Request and response models"}, {"id": "ai:21", "t": "Pydantic validation"}, {"id": "ai:22", "t": "Dependency injection"}, {"id": "ai:23", "t": "Async/await"}, {"id": "ai:24", "t": "Middleware and exception handling"}, {"id": "ai:25", "t": "Authentication and authorisation"}, {"id": "ai:26", "t": "File uploads and API documentation"}]}, {"title": "Week 4 · Backend architecture", "topics": [{"id": "ai:27", "t": "Project structure and modular architecture"}, {"id": "ai:28", "t": "PostgreSQL fundamentals"}, {"id": "ai:29", "t": "SQLAlchemy and database relationships"}, {"id": "ai:30", "t": "Alembic migrations"}, {"id": "ai:31", "t": "Redis fundamentals"}, {"id": "ai:32", "t": "Background tasks"}, {"id": "ai:33", "t": "WebSockets and streaming"}, {"id": "ai:34", "t": "Unit and integration testing"}, {"id": "ai:new-sql-basics-joins-indexes-transactions", "t": "SQL basics: joins, indexes, transactions", "isNew": true}], "arch": "React + TypeScript  →  HTTP / SSE  →  FastAPI  →  LLM API\n        │                              │\n  Chat UI · Auth              API · Auth · LLM service\n                                       │\n                                  PostgreSQL\n                             Users · Chats · Messages", "project": "Project 2 · Production-style chatbot backend: Add authentication, persistent chat history, conversation management, database-backed messages, streaming responses, user-specific conversations and robust error handling.", "note": "This is the heaviest week in the original plan. Give it two weeks if backend is new to you."}]}, {"id": "phase3", "title": "Embeddings and RAG", "when": "Weeks 5–7 · Core specialisation", "desc": "Learn to build applications that answer questions using private or domain-specific knowledge.", "groups": [{"title": "Week 5 · Embeddings and vector databases", "topics": [{"id": "ai:35", "t": "What are embeddings?"}, {"id": "ai:36", "t": "How text becomes numerical vectors"}, {"id": "ai:37", "t": "Semantic similarity"}, {"id": "ai:38", "t": "Cosine similarity and distance metrics"}, {"id": "ai:39", "t": "Vector search and vector database fundamentals"}, {"id": "ai:40", "t": "Metadata filtering"}, {"id": "ai:41", "t": "Approximate nearest neighbour search"}, {"id": "ai:42", "t": "Compare pgvector, Qdrant and Pinecone"}], "note": "Start with PostgreSQL + pgvector or Qdrant. You do not need to learn every vector database."}, {"title": "Week 6 · Build the complete RAG pipeline", "topics": [{"id": "ai:43", "t": "Document parsing and text extraction"}, {"id": "ai:44", "t": "Chunk size and overlap"}, {"id": "ai:45", "t": "Recursive text splitting"}, {"id": "ai:46", "t": "Document metadata"}, {"id": "ai:47", "t": "Embedding generation and storage"}, {"id": "ai:48", "t": "Retrieval strategies and context construction"}, {"id": "ai:49", "t": "Citation generation"}, {"id": "ai:50", "t": "Handling missing information"}, {"id": "ai:51", "t": "Prevent irrelevant context from entering prompts"}], "arch": "DOCUMENT INGESTION\nPDF / DOCX / TXT / HTML → Parse & clean → Chunk → Embed → Vector DB + metadata\n\nQUESTION ANSWERING\nUser question → Embed & retrieve → Relevant chunks → LLM + context → Answer with citations"}, {"title": "Week 7 · Advanced RAG", "topics": [{"id": "ai:52", "t": "Hybrid search (keyword + semantic)"}, {"id": "ai:53", "t": "Reranking"}, {"id": "ai:54", "t": "Query rewriting and multi-query retrieval"}, {"id": "ai:55", "t": "Metadata-based retrieval"}, {"id": "ai:56", "t": "Parent-child retrieval"}, {"id": "ai:57", "t": "Context compression"}, {"id": "ai:58", "t": "Retrieval evaluation and hallucination reduction"}], "project": "Project 3 · Chat with your documents: Users upload multiple documents, ask questions, receive grounded answers with source/page references, maintain conversation context and search across their own document collections."}]}, {"id": "phase4", "title": "Advanced RAG and LLM frameworks", "when": "Weeks 8–9", "desc": "Understand frameworks as tools, not as substitutes for understanding the underlying data flow.", "groups": [{"title": "Week 8 · LLM application frameworks", "topics": [{"id": "ai:59", "t": "Why frameworks are useful and when to use them"}, {"id": "ai:60", "t": "LangChain fundamentals"}, {"id": "ai:61", "t": "Prompt templates"}, {"id": "ai:62", "t": "Chains and runnable pipelines"}, {"id": "ai:63", "t": "Document loaders and text splitters"}, {"id": "ai:64", "t": "Retrievers and output parsers"}, {"id": "ai:65", "t": "Integrating vector databases"}, {"id": "ai:66", "t": "LangChain with FastAPI"}, {"id": "ai:new-langchain-v1-create_agent-and-middleware", "t": "LangChain v1: create_agent and middleware", "isNew": true, "url": "https://docs.langchain.com/oss/python/migrate/langchain-v1"}], "note": "Do not become dependent on LangChain. Understand API calls, retrieval and data flow underneath. In LangChain v1, legacy chains and several retrievers moved to langchain-classic, so check that tutorials are current."}, {"title": "Week 9 · RAG evaluation and optimisation", "topics": [{"id": "ai:67", "t": "Retrieval precision and recall"}, {"id": "ai:68", "t": "Faithfulness and answer relevance"}, {"id": "ai:69", "t": "RAG evaluation datasets"}, {"id": "ai:70", "t": "RAGAS and LLM-as-a-judge"}, {"id": "ai:71", "t": "Prompt versioning and retrieval debugging"}, {"id": "ai:72", "t": "Latency and token cost optimisation"}], "project": "Project milestone · Improve your document chatbot: Introduce hybrid retrieval, reranking and automated evaluation. Compare results before and after each improvement."}]}, {"id": "phase5", "title": "Conversational AI, memory and agents", "when": "Weeks 10–11", "desc": "Build assistants that maintain context and execute multi-step workflows.", "groups": [{"title": "Week 10 · Conversational AI and memory", "topics": [{"id": "ai:73", "t": "Conversation state management"}, {"id": "ai:74", "t": "Short-term and long-term memory"}, {"id": "ai:75", "t": "Conversation summarisation"}, {"id": "ai:76", "t": "Context window management"}, {"id": "ai:77", "t": "Multi-turn conversations"}, {"id": "ai:78", "t": "Persistent conversation storage"}, {"id": "ai:79", "t": "Context-aware retrieval"}], "project": "Know the distinction: • Chat history: stores previous messages • Short-term memory: maintains current interaction context • Long-term memory: retains useful information across sessions • RAG: retrieves external knowledge"}, {"title": "Week 11 · Agentic workflows", "topics": [{"id": "ai:80", "t": "What AI agents are"}, {"id": "ai:81", "t": "Agent vs workflow architectures"}, {"id": "ai:82", "t": "Tool calling and agent state"}, {"id": "ai:83", "t": "Conditional routing and multi-step workflows"}, {"id": "ai:84", "t": "Human approval steps"}, {"id": "ai:85", "t": "LangGraph"}, {"id": "ai:86", "t": "Agent persistence and checkpoints"}, {"id": "ai:new-model-context-protocol-mcp-build-and-connect-a-server", "t": "Model Context Protocol (MCP): build and connect a server", "isNew": true, "url": "https://modelcontextprotocol.io/docs/getting-started/intro"}, {"id": "ai:new-prompt-injection-through-documents-and-tool-results", "t": "Prompt injection through documents and tool results", "isNew": true, "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"}, {"id": "ai:new-tracing-and-evaluating-agent-runs", "t": "Tracing and evaluating agent runs", "isNew": true}], "project": "Project 4 · Intelligent AI assistant: Build an assistant that remembers context, searches uploaded documents, calls external APIs, executes predefined tools, handles multi-step tasks and asks for human confirmation before sensitive actions."}]}, {"id": "phase6", "title": "Production AI engineering", "when": "Week 12", "desc": "Move from a working demo to a secure, observable and maintainable application.", "groups": [{"title": "Week 12 · Production readiness", "topics": [{"id": "ai:87", "t": "API key and secrets management"}, {"id": "ai:88", "t": "Authentication and authorisation"}, {"id": "ai:89", "t": "Rate limiting"}, {"id": "ai:90", "t": "Prompt injection risks"}, {"id": "ai:91", "t": "Document-level access control"}, {"id": "ai:92", "t": "Data privacy"}, {"id": "ai:93", "t": "LLM observability, logging and tracing"}, {"id": "ai:94", "t": "Caching and background processing"}, {"id": "ai:95", "t": "Docker"}, {"id": "ai:96", "t": "Deployment and CI/CD"}, {"id": "ai:97", "t": "Cost monitoring"}, {"id": "ai:new-owasp-top-10-for-llm-applications", "t": "OWASP Top 10 for LLM applications", "isNew": true, "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"}, {"id": "ai:new-guardrails-and-output-validation", "t": "Guardrails and output validation", "isNew": true}], "project": "Final project · Multi-user AI knowledge assistant: Deploy a complete application with document upload, RAG, chat history, streaming responses, access controls, monitoring and cost tracking."}]}, {"id": "skills", "title": "Skill checklist", "when": "Self-assessment", "desc": "Tick only what you can demonstrate in a working project.", "groups": [{"topics": [{"id": "ai:98", "t": "Integrate LLM APIs into applications"}, {"id": "ai:99", "t": "Build streaming AI chat interfaces"}, {"id": "ai:100", "t": "Develop asynchronous FastAPI services"}, {"id": "ai:101", "t": "Design and implement RAG pipelines"}, {"id": "ai:102", "t": "Work with embeddings and vector databases"}, {"id": "ai:103", "t": "Implement hybrid search and reranking"}, {"id": "ai:104", "t": "Build conversational memory"}, {"id": "ai:105", "t": "Evaluate RAG quality"}, {"id": "ai:106", "t": "Build tool-calling workflows"}, {"id": "ai:107", "t": "Use LangGraph for stateful workflows"}, {"id": "ai:108", "t": "Secure and deploy AI applications"}, {"id": "ai:109", "t": "Monitor latency, quality and token costs"}, {"id": "ai:new-ship-a-feature-end-to-end-with-a-coding-agent-and-review-it", "t": "Ship a feature end to end with a coding agent and review it", "isNew": true}, {"id": "ai:new-expose-a-tool-through-mcp", "t": "Expose a tool through MCP", "isNew": true}]}]}], "extras": [{"title": "Learning resources", "items": [{"t": "DeepLearning.AI", "url": "https://www.deeplearning.ai/short-courses/"}, {"t": "OpenAI API documentation", "url": "https://developers.openai.com/api/docs"}, {"t": "FastAPI", "url": "https://fastapi.tiangolo.com/"}, {"t": "Hugging Face", "url": "https://huggingface.co/learn"}, {"t": "LangChain & LangGraph", "url": "https://docs.langchain.com/"}, {"t": "Qdrant", "url": "https://qdrant.tech/documentation/"}, {"t": "Vercel AI SDK", "url": "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot"}, {"t": "Model Context Protocol", "url": "https://modelcontextprotocol.io/docs/getting-started/intro"}, {"t": "OWASP Top 10 for LLMs", "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"}]}, {"title": "Daily routine (1.5–2 h)", "items": [{"t": "Learn one concept: 30 min"}, {"t": "Implement it: 30 min"}, {"t": "Improve your project: 30–45 min"}, {"t": "Write down what you learned: 10 min"}]}, {"title": "Postpone for now", "items": [{"t": "Training or fine-tuning models"}, {"t": "Deep ML maths and computer vision"}, {"t": "Kubernetes"}, {"t": "A second backend or agent framework"}, {"t": "Overengineered architecture"}]}, {"title": "Running both tracks", "items": [{"t": "4 days a week on AI fullstack, 2 on system design"}, {"t": "Do SSE and WebSockets before AI weeks 1–2"}, {"t": "Do Security before AI week 12"}, {"t": "Use your AI chatbot as the system design case study"}, {"t": "DSA is not in either track; plan it separately for interviews"}]}]}, {"key": "fe", "name": "Frontend System Design", "sub": "60+ days", "hours": 90, "phases": [{"id": "fe0", "title": "Networking", "when": "Days 1–5", "groups": [{"topics": [{"id": "fe:0-0", "t": "How the web works", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website"}, {"id": "fe:0-1", "t": "Communication protocols: HTTP, HTTPS, TCP, UDP", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"}, {"id": "fe:0-2", "t": "REST APIs", "url": "https://restfulapi.net/"}, {"id": "fe:0-3", "t": "GraphQL", "url": "https://graphql.org/learn/"}, {"id": "fe:0-4", "t": "gRPC", "url": "https://grpc.io/docs/what-is-grpc/introduction/"}]}]}, {"id": "fe1", "title": "Communication", "when": "Days 6–9", "groups": [{"topics": [{"id": "fe:1-0", "t": "Client-server communication overview", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"}, {"id": "fe:1-1", "t": "Short polling", "url": "https://javascript.info/long-polling"}, {"id": "fe:1-2", "t": "Long polling", "url": "https://javascript.info/long-polling"}, {"id": "fe:1-3", "t": "WebSockets", "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"}, {"id": "fe:1-4", "t": "Server-Sent Events (SSE)", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"}, {"id": "fe:1-5", "t": "Webhooks", "url": "https://docs.github.com/en/webhooks/about-webhooks"}]}]}, {"id": "fe2", "title": "Security", "when": "Days 10–15", "groups": [{"topics": [{"id": "fe:2-0", "t": "Web security overview", "url": "https://developer.mozilla.org/en-US/docs/Web/Security"}, {"id": "fe:2-1", "t": "Cross-site scripting (XSS)", "url": "https://owasp.org/www-community/attacks/xss/"}, {"id": "fe:2-2", "t": "Iframe security and clickjacking protection", "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe"}, {"id": "fe:2-3", "t": "Security headers", "url": "https://owasp.org/www-project-secure-headers/"}, {"id": "fe:2-4", "t": "Client-side security", "url": "https://developer.mozilla.org/en-US/docs/Web/Security"}, {"id": "fe:2-5", "t": "HTTPS and TLS", "url": "https://developer.mozilla.org/en-US/docs/Glossary/HTTPS"}, {"id": "fe:2-6", "t": "Dependency security", "url": "https://docs.npmjs.com/auditing-package-dependencies-for-security-vulnerabilities"}, {"id": "fe:2-7", "t": "Compliance and privacy basics", "url": "https://owasp.org/www-project-top-ten/"}, {"id": "fe:2-8", "t": "Input validation and sanitization", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"}, {"id": "fe:2-9", "t": "Server-side request forgery (SSRF)", "url": "https://owasp.org/www-community/attacks/Server_Side_Request_Forgery"}, {"id": "fe:2-10", "t": "Server-side JavaScript injection", "url": "https://owasp.org/www-community/attacks/Code_Injection"}, {"id": "fe:2-11", "t": "Permissions-Policy", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy"}, {"id": "fe:2-12", "t": "Subresource Integrity (SRI)", "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"}, {"id": "fe:2-13", "t": "CORS", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS"}, {"id": "fe:2-14", "t": "CSRF", "url": "https://owasp.org/www-community/attacks/csrf"}, {"id": "fe:new-securing-ai-features-untrusted-model-output-and-prompt-injection", "t": "Securing AI features: untrusted model output and prompt injection", "isNew": true, "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"}]}]}, {"id": "fe3", "title": "Testing", "when": "Days 16–19", "groups": [{"topics": [{"id": "fe:3-0", "t": "Testing overview and testing pyramid", "url": "https://martinfowler.com/articles/practical-test-pyramid.html"}, {"id": "fe:3-1", "t": "Unit and integration testing", "url": "https://vitest.dev/guide/"}, {"id": "fe:3-2", "t": "End-to-end testing and automation", "url": "https://playwright.dev/docs/intro"}, {"id": "fe:3-3", "t": "A/B testing", "url": "https://www.optimizely.com/optimization-glossary/ab-testing/"}, {"id": "fe:3-4", "t": "Performance testing", "url": "https://web.dev/articles/lighthouse-performance"}, {"id": "fe:3-5", "t": "Test-driven development (TDD)", "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html"}, {"id": "fe:3-6", "t": "Security testing", "url": "https://owasp.org/www-project-web-security-testing-guide/"}, {"id": "fe:3-7", "t": "React component testing", "url": "https://testing-library.com/docs/react-testing-library/intro/"}]}]}, {"id": "fe4", "title": "Performance", "when": "Days 20–24", "groups": [{"topics": [{"id": "fe:4-0", "t": "Frontend performance overview", "url": "https://web.dev/learn/performance"}, {"id": "fe:4-1", "t": "Why performance matters: Core Web Vitals", "url": "https://web.dev/articles/vitals"}, {"id": "fe:4-2", "t": "Performance monitoring", "url": "https://web.dev/articles/user-centric-performance-metrics"}, {"id": "fe:4-3", "t": "Performance tools: Lighthouse and DevTools", "url": "https://developer.chrome.com/docs/devtools/performance/overview"}, {"id": "fe:4-4", "t": "Network optimization", "url": "https://web.dev/learn/performance/resource-hints"}, {"id": "fe:4-5", "t": "Rendering patterns: CSR, SSR, SSG, ISR", "url": "https://web.dev/rendering-on-the-web"}, {"id": "fe:4-6", "t": "Build optimization: splitting, tree shaking, minification", "url": "https://vite.dev/guide/build"}, {"id": "fe:new-interaction-to-next-paint-inp-and-long-tasks", "t": "Interaction to Next Paint (INP) and long tasks", "isNew": true, "url": "https://web.dev/articles/inp"}, {"id": "fe:new-react-server-components-and-streaming-ssr", "t": "React Server Components and streaming SSR", "isNew": true, "url": "https://react.dev/reference/rsc/server-components"}, {"id": "fe:new-image-and-font-optimization", "t": "Image and font optimization", "isNew": true, "url": "https://web.dev/learn/images"}]}]}, {"id": "fe5", "title": "Database & Caching", "when": "Days 25–30", "groups": [{"topics": [{"id": "fe:5-0", "t": "Browser storage overview", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"}, {"id": "fe:5-1", "t": "Local storage, session storage and cookies", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage"}, {"id": "fe:5-2", "t": "IndexedDB", "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API"}, {"id": "fe:5-3", "t": "Database normalization concepts", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"}, {"id": "fe:5-4", "t": "HTTP caching and cache-control", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"}, {"id": "fe:5-5", "t": "Service Worker caching", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers"}, {"id": "fe:5-6", "t": "API caching and cache invalidation", "url": "https://tanstack.com/query/latest/docs/framework/react/guides/caching"}, {"id": "fe:5-7", "t": "Frontend state management", "url": "https://react.dev/learn/managing-state"}]}]}, {"id": "fe6", "title": "Logging & Monitoring", "when": "Days 31–33", "groups": [{"topics": [{"id": "fe:6-0", "t": "Logging and monitoring overview", "url": "https://opentelemetry.io/docs/concepts/observability-primer/"}, {"id": "fe:6-1", "t": "Telemetry: logs, metrics and traces", "url": "https://opentelemetry.io/docs/concepts/signals/"}, {"id": "fe:6-2", "t": "Alerting and monitoring strategy", "url": "https://sre.google/sre-book/monitoring-distributed-systems/"}, {"id": "fe:6-3", "t": "Debugging and fixing production issues", "url": "https://developer.chrome.com/docs/devtools/"}]}]}, {"id": "fe7", "title": "Accessibility", "when": "Days 34–36", "groups": [{"topics": [{"id": "fe:7-0", "t": "Accessibility fundamentals and WCAG", "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"}, {"id": "fe:7-1", "t": "Keyboard accessibility", "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"}, {"id": "fe:7-2", "t": "Screen readers and semantic HTML", "url": "https://www.w3.org/WAI/tutorials/"}, {"id": "fe:7-3", "t": "Focus management", "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/"}, {"id": "fe:7-4", "t": "Color contrast", "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"}, {"id": "fe:7-5", "t": "Accessibility testing tools", "url": "https://www.deque.com/axe/"}, {"id": "fe:7-6", "t": "Fixing common accessibility issues", "url": "https://web.dev/learn/accessibility"}]}]}, {"id": "fe8", "title": "Offline Support", "when": "Days 37–39", "groups": [{"topics": [{"id": "fe:8-0", "t": "Service Workers", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API"}, {"id": "fe:8-1", "t": "Progressive Web Apps (PWAs)", "url": "https://web.dev/learn/pwa"}]}]}, {"id": "fe9", "title": "Low-Level Design (LLD)", "when": "Days 40–46", "groups": [{"topics": [{"id": "fe:9-0", "t": "Component design principles", "url": "https://react.dev/learn/thinking-in-react"}, {"id": "fe:9-1", "t": "Config-driven UI", "url": "https://www.patterns.dev/"}, {"id": "fe:9-2", "t": "Shimmer and skeleton loading UI", "url": "https://www.nngroup.com/articles/skeleton-screens/"}, {"id": "fe:9-3", "t": "Routing and protected routes", "url": "https://reactrouter.com/start/framework/routing"}, {"id": "fe:9-4", "t": "State management patterns", "url": "https://redux.js.org/usage/"}, {"id": "fe:9-5", "t": "Internationalization (i18n)", "url": "https://www.i18next.com/"}, {"id": "fe:9-6", "t": "Infinite scroll", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"}, {"id": "fe:9-7", "t": "Accordion component", "url": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/"}, {"id": "fe:9-8", "t": "Reddit-style nested comments", "url": "https://www.patterns.dev/"}, {"id": "fe:9-9", "t": "Image slider / carousel", "url": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"}, {"id": "fe:9-10", "t": "Pagination: concepts and UI", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Link"}, {"id": "fe:9-11", "t": "Pagination: implementation and edge cases", "url": "https://tanstack.com/query/latest/docs/framework/react/guides/paginated-queries"}, {"id": "fe:9-12", "t": "Real-time updates in UI", "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"}, {"id": "fe:9-13", "t": "YouTube live chat UI", "url": "https://www.patterns.dev/"}, {"id": "fe:9-14", "t": "Autocomplete and search bar", "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/combobox_role"}, {"id": "fe:new-debounce-throttle-and-request-cancellation", "t": "Debounce, throttle and request cancellation", "isNew": true, "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"}, {"id": "fe:new-list-virtualization", "t": "List virtualization", "isNew": true, "url": "https://web.dev/articles/virtualize-long-lists-react-window"}, {"id": "fe:new-optimistic-updates", "t": "Optimistic updates", "isNew": true, "url": "https://react.dev/reference/react/useOptimistic"}, {"id": "fe:new-file-upload-with-progress-and-retry", "t": "File upload with progress and retry", "isNew": true}]}]}, {"id": "fe10", "title": "High-Level Design (HLD)", "when": "Days 47–56", "groups": [{"topics": [{"id": "fe:new-radio-framework-for-interview-answers", "t": "RADIO framework for interview answers", "isNew": true, "url": "https://greatfrontend.com/front-end-system-design-playbook/framework"}, {"id": "fe:10-0", "t": "HLD fundamentals: requirements, scale and trade-offs", "url": "https://github.com/donnemartin/system-design-primer"}, {"id": "fe:10-1", "t": "Design Instagram", "url": "https://greatfrontend.com/questions/system-design"}, {"id": "fe:10-2", "t": "Design an e-commerce frontend", "url": "https://greatfrontend.com/questions/system-design"}, {"id": "fe:10-3", "t": "Design a news / social feed", "url": "https://www.greatfrontend.com/questions/system-design/news-feed-facebook"}, {"id": "fe:10-4", "t": "Design Netflix", "url": "https://greatfrontend.com/questions/system-design"}, {"id": "fe:10-5", "t": "Design Spotify", "url": "https://greatfrontend.com/questions/system-design"}, {"id": "fe:10-6", "t": "Design live commentary / live scores UI", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"}, {"id": "fe:10-7", "t": "Design an email client", "url": "https://greatfrontend.com/questions/system-design"}, {"id": "fe:10-8", "t": "Design Excalidraw / collaborative canvas", "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"}, {"id": "fe:10-9", "t": "Design an analytics dashboard", "url": "https://web.dev/articles/vitals"}, {"id": "fe:10-10", "t": "Design Google Docs / collaborative editor", "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"}, {"id": "fe:10-11", "t": "Design Google Sheets / large data grid", "url": "https://web.dev/articles/virtualize-long-lists-react-window"}, {"id": "fe:10-12", "t": "Microfrontend architecture", "url": "https://martinfowler.com/articles/micro-frontends.html"}, {"id": "fe:10-13", "t": "Design a Kanban board", "url": "https://react.dev/learn"}, {"id": "fe:new-design-an-ai-chat-app-streaming-history-citations", "t": "Design an AI chat app: streaming, history, citations", "isNew": true, "url": "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot"}]}]}, {"id": "fe11", "title": "Bonus Concepts & Revision", "when": "Days 57–60", "groups": [{"topics": [{"id": "fe:11-0", "t": "Real DOM vs Virtual DOM", "url": "https://react.dev/learn/render-and-commit"}, {"id": "fe:11-1", "t": "Real DOM vs Shadow DOM", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM"}, {"id": "fe:11-2", "t": "Minification vs compression", "url": "https://web.dev/articles/reduce-network-payloads-using-text-compression"}, {"id": "fe:11-3", "t": "SPA vs MPA", "url": "https://developer.mozilla.org/en-US/docs/Glossary/SPA"}, {"id": "fe:11-4", "t": "Tree shaking vs dead-code elimination", "url": "https://webpack.js.org/guides/tree-shaking/"}, {"id": "fe:11-5", "t": "Webpage rendering cycle", "url": "https://web.dev/articles/critical-rendering-path"}, {"id": "fe:11-6", "t": "Reflow and repaint", "url": "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing"}, {"id": "fe:11-7", "t": "HTML parsing vs CSS parsing", "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"}, {"id": "fe:11-8", "t": "DOM vs BOM", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window"}, {"id": "fe:11-9", "t": "CSS positioning", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position"}]}]}], "extras": [{"title": "How to study each topic", "items": [{"t": "Learn the concept, then build a small version"}, {"t": "For LLD: code it without looking, including keyboard support"}, {"t": "For HLD: explain requirements and trade-offs out loud"}, {"t": "Revisit weak topics after a week"}]}]}];
+const KEY='ai-fullstack-roadmap-v1';
+const SYNC_KEY='ai-fullstack-sync-v1';
+const THEME='ai-fullstack-theme';
+const GIST_FILE='ai-fullstack-roadmap-progress.json';
+const GIST_DESC='AI Fullstack Developer Roadmap Progress';
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const topicsOf=r=>r.phases.flatMap(p=>p.groups.flatMap(g=>g.topics));
+const validIds=new Set(DATA.flatMap(topicsOf).map(t=>t.id));
 
-const storageKey = "frontend-system-design-roadmap-v1";
-let completed = new Set();
-let pendingOnly = false;
-let expandedAll = false;
-try { completed = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]")); } catch(e) {}
-const $ = id => document.getElementById(id);
-const allTopics = () => modules.flatMap((m,mi)=>m.topics.map((t,ti)=>({id:`${mi}-${ti}`,name:t[0],url:t[1],module:m.title})));
-function save(){localStorage.setItem(storageKey,JSON.stringify([...completed]));}
-function render(){
- const query=$("search").value.trim().toLowerCase();
- const all=allTopics(); const done=all.filter(t=>completed.has(t.id)).length;
- const pct=all.length?Math.round(done/all.length*100):0;
- $("percent").textContent=pct+"%";$("progressBar").style.width=pct+"%";
- $("progressText").textContent=`${done} of ${all.length} topics completed`;
- $("doneCount").textContent=done;$("pendingCount").textContent=all.length-done;
- const root=$("roadmap");root.innerHTML="";
- let shown=0;
- modules.forEach((m,mi)=>{
-  const matches=m.topics.map((t,ti)=>({t,ti,id:`${mi}-${ti}`})).filter(x=>(!pendingOnly||!completed.has(x.id))&&(`${m.title} ${x.t[0]}`.toLowerCase().includes(query)));
-  if(!matches.length)return;shown++;
-  const section=document.createElement("section");section.className="section"+(expandedAll||query?" open":"");
-  const head=document.createElement("div");head.className="section-head";head.setAttribute("role","button");head.setAttribute("tabindex","0");
-  const moduleDone=m.topics.filter((t,ti)=>completed.has(`${mi}-${ti}`)).length;
-  head.innerHTML=`<div class="num">${String(mi+1).padStart(2,"0")}</div><div><div class="section-title">${m.title}</div><div class="section-meta">${m.days} · ${m.topics.length} topics</div></div><div class="section-progress">${moduleDone}/${m.topics.length} done</div><div class="chev">⌄</div>`;
-  const toggle=()=>section.classList.toggle("open");head.addEventListener("click",toggle);head.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
-  const body=document.createElement("div");body.className="section-body";
-  matches.forEach(({t,ti,id})=>{
-   const label=document.createElement("label");label.className="topic"+(completed.has(id)?" done":"");
-   const check=document.createElement("input");check.type="checkbox";check.checked=completed.has(id);check.setAttribute("aria-label",`Mark ${t[0]} complete`);
-   check.addEventListener("change",()=>{check.checked?completed.add(id):completed.delete(id);save();render();});
-   const main=document.createElement("div");main.className="topic-main";
-   const name=document.createElement("div");name.className="topic-name";name.textContent=t[0];
-   const links=document.createElement("div");links.className="topic-links";
-   const a=document.createElement("a");a.href=t[1].replaceAll(" ","");a.target="_blank";a.rel="noopener noreferrer";a.textContent="Learning resource ↗";links.append(a);
-   main.append(name,links);label.append(check,main);body.append(label);
+function sanitiseTsMap(obj){
+  const out={};
+  if(!obj||typeof obj!=='object'||Array.isArray(obj))return out;
+  Object.entries(obj).forEach(([id,ts])=>{
+    if(validIds.has(id)&&typeof ts==='number'&&Number.isFinite(ts)&&ts>0)out[id]=ts;
   });
-  section.append(head,body);root.append(section);
- });
- if(!shown)root.innerHTML='<div class="empty">No matching topics. Try a different search or turn off “pending only”.</div>';
- $("expandBtn").textContent=expandedAll?"Collapse all":"Expand all";
- $("pendingBtn").textContent=pendingOnly?"Show all topics":"Show pending only";
+  return out;
 }
-$("search").addEventListener("input",render);
-$("pendingBtn").addEventListener("click",()=>{pendingOnly=!pendingOnly;render();});
-$("expandBtn").addEventListener("click",()=>{expandedAll=!expandedAll;render();});
-$("markBtn").addEventListener("click",()=>{allTopics().forEach(t=>completed.add(t.id));save();render();notify("All topics marked complete.");});
-$("resetBtn").addEventListener("click",()=>{if(confirm("Reset all roadmap progress? This cannot be undone.")){completed.clear();save();render();notify("Progress reset.");}});
-function notify(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800);}
-render();
+function normalisePayload(raw){
+  const src=raw&&typeof raw==='object'?raw:{};
+  const doneIds=Array.isArray(src.done)?[...new Set(src.done.filter(id=>validIds.has(id)))]:[];
+  const itemTs=sanitiseTsMap(src.itemTs);
+  const tombstones=sanitiseTsMap(src.tombstones);
+  const prefsAt=typeof src.prefsAt==='number'&&Number.isFinite(src.prefsAt)?src.prefsAt:0;
+  const tabVal=DATA.some(r=>r.key===src.tab)?src.tab:'ai';
+  const paceVal=['1','1.5','2','3'].includes(String(src.pace))?String(src.pace):'1.5';
+  const themeVal=src.theme==='dark'||src.theme==='light'?src.theme:null;
+  return{version:1,done:doneIds,itemTs,tombstones,tab:tabVal,pace:paceVal,theme:themeVal,prefsAt};
+}
+function sameMap(a,b){
+  const ka=Object.keys(a),kb=Object.keys(b);
+  return ka.length===kb.length&&ka.every(k=>a[k]===b[k]);
+}
+function mergePayloads(localRaw,remoteRaw){
+  const local=normalisePayload(localRaw),remote=normalisePayload(remoteRaw);
+  const localDone=new Set(local.done),remoteDone=new Set(remote.done);
+  const allIds=new Set([
+    ...localDone,...remoteDone,
+    ...Object.keys(local.itemTs),...Object.keys(remote.itemTs),
+    ...Object.keys(local.tombstones),...Object.keys(remote.tombstones)
+  ]);
+  const done=[],itemTs={},tombstones={};
+  let changed=false;
+  allIds.forEach(id=>{
+    const lOn=localDone.has(id),rOn=remoteDone.has(id);
+    const lDoneTs=local.itemTs[id]||(lOn?1:0);
+    const rDoneTs=remote.itemTs[id]||(rOn?1:0);
+    const lOffTs=local.tombstones[id]||0;
+    const rOffTs=remote.tombstones[id]||0;
+    const bestDone=Math.max(lDoneTs,rDoneTs);
+    const bestOff=Math.max(lOffTs,rOffTs);
+    const on=bestDone>0&&bestDone>=bestOff;
+    if(on){
+      done.push(id);
+      if(bestDone>1)itemTs[id]=bestDone;
+      if(bestOff>0)tombstones[id]=bestOff;
+    }else if(bestOff>0){
+      tombstones[id]=bestOff;
+    }
+    if(on!==lOn)changed=true;
+    if(on&&itemTs[id]!==local.itemTs[id])changed=true;
+    if(tombstones[id]!==local.tombstones[id])changed=true;
+  });
+  done.sort();
+  const useRemotePrefs=remote.prefsAt>local.prefsAt;
+  const tabVal=useRemotePrefs?remote.tab:local.tab;
+  const paceVal=useRemotePrefs?remote.pace:local.pace;
+  const themeVal=useRemotePrefs?(remote.theme??local.theme):(local.theme??remote.theme);
+  const prefsAt=Math.max(local.prefsAt,remote.prefsAt);
+  if(tabVal!==local.tab||paceVal!==local.pace||themeVal!==local.theme||prefsAt!==local.prefsAt)changed=true;
+  const merged={version:1,done,itemTs,tombstones,tab:tabVal,pace:paceVal,theme:themeVal,prefsAt};
+  const remoteDiff=
+    merged.done.length!==remote.done.length||
+    merged.done.some((id,i)=>id!==remote.done[i])||
+    merged.tab!==remote.tab||merged.pace!==remote.pace||
+    (merged.theme&&merged.theme!==remote.theme)||
+    merged.prefsAt!==remote.prefsAt||
+    !sameMap(merged.itemTs,remote.itemTs)||
+    !sameMap(merged.tombstones,remote.tombstones);
+  return{merged,changed,remoteDiff};
+}
+
+let state=read(KEY), imported=0;
+if(!state){
+  state={done:[],tab:'ai',pace:'1.5',itemTs:{},tombstones:{},prefsAt:0};
+  // carry over ticks from the two original trackers, if this browser exposes them
+  const ai=read('ai-app-engineer-roadmap-v1'), fe=read('frontend-system-design-roadmap-v1');
+  if(ai&&typeof ai==='object') Object.entries(ai).forEach(([i,v])=>{if(v)state.done.push('ai:'+i)});
+  if(Array.isArray(fe)) fe.forEach(i=>state.done.push('fe:'+i));
+  state.done=state.done.filter(id=>validIds.has(id));
+  imported=state.done.length;
+}
+state=normalisePayload(state);
+let done=new Set(state.done);
+let itemTs={...state.itemTs};
+let tombstones={...state.tombstones};
+let prefsAt=state.prefsAt||0;
+let tab=DATA.some(r=>r.key===state.tab)?state.tab:'ai', pendingOnly=false;
+const open={};
+let currentTheme=read(THEME)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+
+function snapshot(){
+  return{version:1,done:[...done].sort(),itemTs:{...itemTs},tombstones:{...tombstones},tab,pace:$('pace').value,theme:currentTheme,prefsAt};
+}
+function applyPayload(p){
+  const n=normalisePayload(p);
+  done=new Set(n.done);
+  itemTs={...n.itemTs};
+  tombstones={...n.tombstones};
+  prefsAt=n.prefsAt;
+  const tabChanged=tab!==n.tab;
+  tab=n.tab;
+  $('pace').value=n.pace;
+  if(n.theme&&(n.theme==='dark'||n.theme==='light')&&n.theme!==currentTheme){
+    theme(n.theme,false);
+  }
+  if(tabChanged)stops();
+  render();
+}
+let localMutationRev=0;
+function markTopics(ids,isDone){
+  const now=Date.now();
+  let mutated=false;
+  ids.forEach(id=>{
+    if(!validIds.has(id))return;
+    mutated=true;
+    if(isDone){
+      done.add(id);
+      const prev=Math.max(itemTs[id]||0,tombstones[id]||0);
+      itemTs[id]=now>prev?now:prev+1;
+    }else{
+      done.delete(id);
+      const prev=Math.max(itemTs[id]||0,tombstones[id]||0);
+      tombstones[id]=now>prev?now:prev+1;
+    }
+  });
+  if(mutated)localMutationRev++;
+}
+function touchPrefs(){prefsAt=Math.max(Date.now(),prefsAt+1);localMutationRev++}
+function saveLocal(){
+  const snap=snapshot();
+  if(!write(KEY,snap))$('msg').textContent='This browser is blocking storage. Connect Sync or export your progress before closing.';
+  return snap;
+}
+function save(shouldSync=true){
+  saveLocal();
+  if(shouldSync&&syncCfg.token)schedulePush();
+}
+const stats=list=>{const d=list.filter(t=>done.has(t.id)).length;return{d,n:list.length,pct:list.length?Math.floor(d/list.length*100):0}};
+const current=()=>DATA.find(r=>r.key===tab);
+
+const at={},openWeek={};
+const pick=()=>{
+  const r=current();
+  if(at[tab]==null){const i=r.phases.findIndex(p=>stats(p.groups.flatMap(g=>g.topics)).pct<100);at[tab]=Math.max(i,0)}
+  return at[tab];
+};
+function updateWeeks(){
+  document.querySelectorAll('details.week').forEach(d=>{
+    const ids=d.dataset.ids.split('|'),n=ids.filter(i=>done.has(i)).length,c=d.querySelector('summary small');
+    c.textContent=n===ids.length?'Complete':`${n} of ${ids.length}`;
+    c.classList.toggle('complete',n===ids.length);
+  });
+}
+let undo=null;
+function nextUp(){
+  const box=$('next'),r=current();box.replaceChildren();
+  const i=r.phases.findIndex(p=>stats(p.groups.flatMap(g=>g.topics)).pct<100),info=el('div'),acts=el('div','actions');
+  const btn=(text,cls,fn)=>{const b=el('button',cls,text);b.onclick=fn;acts.append(b)};
+  if(i<0)info.append(el('strong',null,'You finished this track'),el('span','muted','Switch tracks or revisit a weak topic.'));
+  else{
+    const p=r.phases[i],topic=p.groups.flatMap(g=>g.topics).find(x=>!done.has(x.id));
+    info.append(el('span','muted','Next up in '+p.title),el('strong',null,topic.t));
+    btn('Mark done','btn solid',()=>{markTopics([topic.id],true);undo=[topic.id];save();render()});
+    btn('Show module','btn',()=>go(i));
+  }
+  if(undo)btn('Undo','btn',()=>{markTopics(undo,false);undo=null;save();render()});
+  box.append(info,acts);
+}
+function updateNumbers(){
+  updateWeeks();nextUp();
+  document.body.className=tab;
+  DATA.forEach(r=>{
+    const s=stats(topicsOf(r)),b=$('tab-'+r.key);
+    b.querySelector('span').textContent=s.pct+'%';
+    b.setAttribute('aria-selected',r.key===tab);
+  });
+  const all=stats(DATA.flatMap(topicsOf));
+  $('allPct').textContent=all.pct+'%';$('allCount').textContent=`${all.d} of ${all.n} topics`;
+  $('allBar').style.width=all.pct+'%';
+  const left=DATA.reduce((h,r)=>{const s=stats(topicsOf(r));return h+r.hours*(s.n-s.d)/s.n},0);
+  $('eta').textContent=left?`About ${Math.ceil(left/(6*+$('pace').value))} weeks left at this pace.`:'Both tracks complete.';
+  const r=current(),sel=pick();
+  [...r.phases,null].forEach((p,i)=>{
+    const li=$('stops').children[i];if(!li)return;
+    li.firstChild.setAttribute('aria-current',i===sel);
+    if(!p)return;
+    const s=stats(p.groups.flatMap(g=>g.topics));
+    li.className=s.d===s.n?'full':s.d?'part':'';
+    li.querySelector('small').textContent=`${s.d}/${s.n}`;
+  });
+}
+function menu(v){$('side').classList.toggle('open',v);$('menu').setAttribute('aria-expanded',v);$('menu').textContent=v?'Hide modules':'Show modules'}
+function go(i){menu(false);at[tab]=i;$('search').value='';$('pending').checked=pendingOnly=false;render();$('view').scrollIntoView({block:'nearest'})}
+function stops(){
+  const r=current();$('stops').replaceChildren();
+  [...r.phases,{title:'Resources and study tips',guide:true}].forEach((p,i)=>{
+    const li=el('li'),b=el('button','stop');
+    b.append(el('span','dot'),el('span',null,p.title),el('small'));
+    b.onclick=()=>go(i);li.append(b);$('stops').append(li);
+  });
+}
+function row(t){
+  const d=el('div','topic'+(done.has(t.id)?' done':'')),lab=el('label'),cb=el('input');
+  cb.type='checkbox';cb.checked=done.has(t.id);
+  const name=el('span',null,t.t);if(t.isNew)name.append(el('b','new','New'));
+  cb.onchange=()=>{undo=null;markTopics([t.id],cb.checked);d.classList.toggle('done',cb.checked);save();if(pendingOnly)render();else updateNumbers()};
+  lab.append(cb,name);d.append(lab);
+  if(t.url){const a=link('Open resource',t.url);a.setAttribute('aria-label','Resource for '+t.t);d.append(a)}
+  return d;
+}
+function link(text,url){const a=el('a',null,text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function render(){
+  $('msg').textContent='';
+  const r=current(),q=$('search').value.trim().toLowerCase(),view=$('view'),sel=pick(),filtering=q||pendingOnly;
+  view.replaceChildren();
+  if(!filtering&&sel===r.phases.length){
+    view.append(el('h2',null,'Resources and study tips'));
+    r.extras.forEach(x=>{
+      view.append(el('h3',null,x.title));const ul=el('ul');
+      x.items.forEach(it=>{const li=el('li');it.url?li.append(link(it.t,it.url)):li.textContent=it.t;ul.append(li)});
+      view.append(ul);
+    });
+  }else (filtering?r.phases:[r.phases[sel]]).forEach(p=>{
+    const parts=[];
+    p.groups.forEach(g=>{
+      const list=g.topics.filter(t=>(!pendingOnly||!done.has(t.id))&&`${p.title} ${g.title||''} ${t.t}`.toLowerCase().includes(q));
+      if(!list.length)return;
+      const inner=[];
+      if(g.note&&!filtering)inner.push(el('p','note',g.note));
+      if(g.arch&&!filtering)inner.push(el('div','arch',g.arch));
+      inner.push(...list.map(row));
+      if(g.project&&!filtering)inner.push(el('p','project',g.project));
+      if(!g.title){parts.push(...inner);return}
+      const d=el('details','week'),key=p.id+g.title,sum=el('summary');
+      d.dataset.ids=g.topics.map(x=>x.id).join('|');
+      d.open=filtering?true:(openWeek[key]??g.topics.some(x=>!done.has(x.id)));
+      sum.append(el('span',null,g.title),el('small'));
+      sum.onclick=()=>{openWeek[key]=!d.open};
+      d.append(sum,...inner);
+      if(!filtering){
+        const all=el('button','link','Mark whole week done');
+        all.onclick=()=>{undo=g.topics.filter(x=>!done.has(x.id)).map(x=>x.id);if(!undo.length){undo=null;return}markTopics(undo,true);openWeek[key]=true;save();render();$('msg').textContent=`Marked ${undo.length} topics done. Use Undo above to reverse.`};
+        d.append(all);
+      }
+      parts.push(d);
+    });
+    if(!parts.length)return;
+    view.append(el('h2',null,p.title),el('div','muted',p.when+(p.desc?'. '+p.desc:'')),...parts);
+  });
+  if(!view.children.length)view.append(el('p','muted','Nothing matches. Clear the search or turn off “Pending only”.'));
+  if(!filtering){
+    const nav=el('div','pager'),mk=(text,i)=>{const b=el('button','btn',text);b.onclick=()=>{go(i);scrollTo(0,0)};return b};
+    nav.append(sel>0?mk('Previous module',sel-1):el('span'),sel<r.phases.length?mk('Next module',sel+1):el('span'));
+    view.append(nav);
+  }
+  updateNumbers();
+}
+
+DATA.forEach(r=>{
+  const b=el('button','tab');b.id='tab-'+r.key;b.setAttribute('role','tab');
+  b.append(r.name,el('span'));
+  b.addEventListener('click',()=>{tab=r.key;touchPrefs();$('search').value='';save();stops();render()});
+  $('tabs').append(b);
+});
+function theme(v,persist=true){
+  currentTheme=v==='dark'?'dark':'light';
+  document.documentElement.dataset.theme=currentTheme;
+  $('theme').textContent=currentTheme==='dark'?'Light mode':'Dark mode';
+  if(persist){write(THEME,currentTheme);touchPrefs();save()}
+}
+theme(currentTheme,false);
+$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
+$('menu').onclick=()=>menu(!$('side').classList.contains('open'));
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$('search').focus()}});
+$('pace').value=state.pace||'1.5';
+if(!$('pace').value)$('pace').value='1.5';
+$('pace').onchange=()=>{touchPrefs();save();updateNumbers()};
+$('search').oninput=render;
+$('pending').onchange=()=>{pendingOnly=$('pending').checked;render()};
+$('reset').onclick=()=>{
+  if(!confirm(`Reset all progress for "${current().name}"? The other roadmap is not affected.`))return;
+  const ids=topicsOf(current()).filter(t=>done.has(t.id)).map(t=>t.id);
+  undo=null;
+  markTopics(ids,false);
+  save();render();
+};
+$('export').onclick=()=>{
+  const a=el('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({done:[...done].sort()},null,2)],{type:'application/json'}));
+  a.download='roadmap-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('importBtn').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const ids=JSON.parse(await f.text()).done;
+    if(!Array.isArray(ids))throw 0;
+    const valid=ids.filter(id=>validIds.has(id));
+    markTopics(valid,true);
+    save();render();$('msg').textContent='Progress imported and merged.';
+  }catch{$('msg').textContent='That file is not a roadmap progress export.'}
+  e.target.value='';
+};
+
+// ---- GitHub Gist Cloud Sync ----
+let syncCfg=loadSyncCfg();
+let syncTimer=null, syncInFlight=false, syncQueued=false, syncDirty=false, lastRemotePull=0;
+let syncUiState={kind:'idle',text:'Not connected. Using this browser only.'};
+
+function loadSyncCfg(){
+  const raw=read(SYNC_KEY);
+  if(!raw||typeof raw!=='object')return{token:'',gistId:'',lastSync:0};
+  return{
+    token:typeof raw.token==='string'?raw.token.trim():'',
+    gistId:typeof raw.gistId==='string'?raw.gistId.trim():'',
+    lastSync:typeof raw.lastSync==='number'?raw.lastSync:0
+  };
+}
+function saveSyncCfg(){write(SYNC_KEY,syncCfg)}
+function ghHeaders(token){
+  return{
+    Accept:'application/vnd.github+json',
+    Authorization:'Bearer '+token,
+    'X-GitHub-Api-Version':'2022-11-28'
+  };
+}
+async function ghFetch(url,opts,token){
+  const res=await fetch(url,{...opts,cache:'no-store',headers:{...ghHeaders(token),...(opts&&opts.headers||{})}});
+  if(!res.ok){
+    let detail='';
+    try{const j=await res.json();if(j&&j.message)detail=j.message}catch{}
+    const err=new Error(detail||`GitHub API error (${res.status})`);
+    err.status=res.status;
+    throw err;
+  }
+  return res.json();
+}
+function fmtSyncTime(ts){
+  if(!ts)return'';
+  const diff=Math.round((Date.now()-ts)/1000);
+  if(diff<10)return'just now';
+  if(diff<60)return`${diff}s ago`;
+  if(diff<3600)return`${Math.round(diff/60)}m ago`;
+  return new Date(ts).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+}
+function setSyncUI(kind,text){
+  syncUiState={kind,text};
+  const dot=$('syncDot'),ddot=$('syncDialogDot'),lab=$('syncLabel'),box=$('syncStatusBox');
+  const connected=!!syncCfg.token;
+  dot.className='sync-dot'+(kind==='idle'?'':' '+kind);
+  ddot.className='sync-dot'+(kind==='idle'?'':' '+kind);
+  box.classList.toggle('error',kind==='error');
+  $('syncStatusText').textContent=text;
+  lab.textContent=!connected?'Sync':kind==='syncing'?'Syncing…':kind==='error'?'Sync error':kind==='pending'?'Saving…':'Synced';
+  const hasGist=connected&&!!syncCfg.gistId;
+  $('syncConnected').hidden=!connected;
+  $('syncForm').hidden=connected;
+  if(connected){
+    const slot=$('syncUpdateSlot');
+    if(!slot.contains($('syncForm'))){
+      slot.append($('syncForm'));
+      $('syncForm').hidden=false;
+      $('syncSteps').hidden=true;
+      $('syncConnect').textContent='Save & Sync';
+    }
+    const link=$('syncGistLink');
+    if(hasGist){
+      link.href=`https://gist.github.com/${encodeURIComponent(syncCfg.gistId)}`;
+      link.textContent=syncCfg.gistId.slice(0,12)+'…';
+      link.hidden=false;
+      link.parentElement.hidden=false;
+    }else{
+      link.parentElement.hidden=true;
+    }
+    $('storageHint').textContent='Synced via a private GitHub Gist and cached locally in this browser.';
+  }else{
+    const dlg=$('syncDialog');
+    if(dlg.lastElementChild!==$('syncForm')){
+      dlg.insertBefore($('syncForm'),dlg.lastElementChild);
+    }
+    $('syncForm').hidden=false;
+    $('syncSteps').hidden=false;
+    $('syncConnect').textContent='Connect & Sync';
+    $('storageHint').textContent='Progress is saved in this browser. Connect Sync to keep it across incognito and other devices.';
+  }
+}
+function describeGhError(err){
+  if(err&&err.status===401)return'Invalid or expired GitHub token. Update it in Sync settings.';
+  if(err&&err.status===403)return'Token lacks Gist permission (needs gist scope or Gists read/write).';
+  if(err&&err.status===404)return'Gist not found. Clear the Gist ID in Advanced to auto-create a new one.';
+  if(!navigator.onLine)return'Offline — changes saved locally and will sync when back online.';
+  return err&&err.message?`Sync failed: ${err.message}`:'Sync failed. Changes saved locally.';
+}
+async function findRoadmapGist(token){
+  for(let page=1;page<=5;page++){
+    const list=await ghFetch(`https://api.github.com/gists?per_page=100&page=${page}`,null,token);
+    if(!Array.isArray(list)||!list.length)break;
+    const exact=list.find(g=>g.files&&g.files[GIST_FILE]&&g.description===GIST_DESC);
+    if(exact)return exact.id;
+    const byFile=list.find(g=>g.files&&g.files[GIST_FILE]);
+    if(byFile)return byFile.id;
+    if(list.length<100)break;
+  }
+  return'';
+}
+async function createRoadmapGist(token,payload){
+  const created=await ghFetch('https://api.github.com/gists',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      description:GIST_DESC,
+      public:false,
+      files:{[GIST_FILE]:{content:JSON.stringify(payload,null,2)}}
+    })
+  },token);
+  return created.id;
+}
+async function readGistPayload(token,gistId){
+  const gist=await ghFetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`,null,token);
+  const file=gist.files&&gist.files[GIST_FILE];
+  if(!file)return{exists:false,payload:null};
+  let text=file.content;
+  if(file.truncated&&file.raw_url){
+    const r=await fetch(file.raw_url,{cache:'no-store'});
+    if(!r.ok)throw new Error('Could not read truncated Gist file');
+    text=await r.text();
+  }
+  if(!text)return{exists:true,payload:null};
+  try{return{exists:true,payload:JSON.parse(text)}}
+  catch{throw new Error('Gist progress file contains invalid JSON.')}
+}
+async function writeGistPayload(token,gistId,payload,keepalive=false){
+  const body=JSON.stringify({
+    description:GIST_DESC,
+    files:{[GIST_FILE]:{content:JSON.stringify(payload,null,2)}}
+  });
+  await ghFetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`,{
+    method:'PATCH',
+    headers:{'Content-Type':'application/json'},
+    body,
+    keepalive:keepalive&&body.length<60000
+  },token);
+}
+async function runSync(forcePush=false){
+  if(!syncCfg.token)return;
+  if(syncInFlight){syncQueued=true;return}
+  syncInFlight=true;
+  setSyncUI('syncing','Syncing with GitHub Gist…');
+  try{
+    const token=syncCfg.token;
+    let gistId=syncCfg.gistId;
+    if(!gistId){
+      gistId=await findRoadmapGist(token);
+      if(!gistId){
+        const revAtCreate=localMutationRev;
+        const localSnap=snapshot();
+        gistId=await createRoadmapGist(token,localSnap);
+        syncCfg.gistId=gistId;
+        syncCfg.lastSync=Date.now();
+        if(revAtCreate===localMutationRev)syncDirty=false;
+        else syncQueued=true;
+        lastRemotePull=syncCfg.lastSync;
+        saveSyncCfg();
+        setSyncUI('synced',`Synced (${fmtSyncTime(syncCfg.lastSync)}) — created private Gist.`);
+        return;
+      }
+      syncCfg.gistId=gistId;
+      saveSyncCfg();
+    }
+    const {exists,payload:remoteRaw}=await readGistPayload(token,gistId);
+    const revAtMerge=localMutationRev;
+    const localSnap=snapshot();
+    const {merged,changed,remoteDiff}=remoteRaw?mergePayloads(localSnap,remoteRaw):{merged:localSnap,changed:false,remoteDiff:true};
+    if(changed){
+      applyPayload(merged);
+      saveLocal();
+    }
+    if(!exists||remoteDiff||forcePush||syncDirty){
+      await writeGistPayload(token,gistId,merged);
+    }
+    if(revAtMerge===localMutationRev){
+      syncDirty=false;
+      syncCfg.lastSync=Date.now();
+      lastRemotePull=syncCfg.lastSync;
+      saveSyncCfg();
+      setSyncUI('synced',`Synced ${fmtSyncTime(syncCfg.lastSync)}.`);
+    }else{
+      syncQueued=true;
+    }
+  }catch(err){
+    setSyncUI('error',describeGhError(err));
+  }finally{
+    syncInFlight=false;
+    if(syncQueued){
+      syncQueued=false;
+      runSync(false);
+    }
+  }
+}
+function schedulePush(){
+  syncDirty=true;
+  clearTimeout(syncTimer);
+  setSyncUI('pending','Unsynced changes — saving…');
+  syncTimer=setTimeout(()=>runSync(true),650);
+}
+function flushPendingSync(){
+  if(!syncCfg.token||!syncDirty||syncInFlight)return;
+  clearTimeout(syncTimer);
+  if(syncCfg.gistId){
+    const snap=snapshot();
+    const body=JSON.stringify({
+      description:GIST_DESC,
+      files:{[GIST_FILE]:{content:JSON.stringify(snap,null,2)}}
+    });
+    if(body.length<60000){
+      syncDirty=false;
+      fetch(`https://api.github.com/gists/${encodeURIComponent(syncCfg.gistId)}`,{
+        method:'PATCH',
+        cache:'no-store',
+        keepalive:true,
+        headers:{...ghHeaders(syncCfg.token),'Content-Type':'application/json'},
+        body
+      }).then(r=>{if(r.ok){syncCfg.lastSync=Date.now();saveSyncCfg()}}).catch(()=>{syncDirty=true});
+    }
+  }
+}
+
+$('syncOpen').onclick=()=>{
+  $('syncTokenInput').value=syncCfg.token||'';
+  $('syncGistInput').value=syncCfg.gistId||'';
+  if(syncCfg.token&&syncUiState.kind==='synced'&&syncCfg.lastSync){
+    setSyncUI('synced',`Synced ${fmtSyncTime(syncCfg.lastSync)}.`);
+  }else if(!syncCfg.token){
+    setSyncUI('idle','Not connected. Using this browser only.');
+  }
+  $('syncDialog').showModal();
+};
+$('syncClose').onclick=()=>$('syncDialog').close();
+$('syncDialog').addEventListener('click',e=>{if(e.target===$('syncDialog'))$('syncDialog').close()});
+$('syncNow').onclick=()=>runSync(false);
+$('syncDisconnect').onclick=()=>{
+  if(!confirm('Disconnect GitHub Sync on this browser? Your private Gist and local progress are kept.'))return;
+  clearTimeout(syncTimer);
+  syncDirty=false;
+  syncCfg={token:'',gistId:'',lastSync:0};
+  saveSyncCfg();
+  $('syncTokenInput').value='';
+  $('syncGistInput').value='';
+  setSyncUI('idle','Disconnected. Using this browser only.');
+};
+$('syncForm').onsubmit=async e=>{
+  e.preventDefault();
+  const token=$('syncTokenInput').value.trim();
+  const gistId=$('syncGistInput').value.trim();
+  if(!token)return;
+  const prev=syncCfg;
+  syncCfg={token,gistId,lastSync:0};
+  saveSyncCfg();
+  $('syncConnect').disabled=true;
+  await runSync(false);
+  $('syncConnect').disabled=false;
+  if(syncUiState.kind==='error'&&!prev.token&&!syncCfg.gistId){
+    // keep token editable so user can fix it without losing form state
+    setSyncUI('error',syncUiState.text);
+  }
+};
+
+// Cross-tab instant sync in the same browser profile
+addEventListener('storage',e=>{
+  if(e.key===KEY&&e.newValue){
+    try{
+      const incoming=normalisePayload(JSON.parse(e.newValue));
+      applyPayload(incoming);
+    }catch{}
+  }else if(e.key===THEME&&e.newValue){
+    try{
+      const t=JSON.parse(e.newValue);
+      if(t==='dark'||t==='light')theme(t,false);
+    }catch{}
+  }else if(e.key===SYNC_KEY){
+    syncCfg=loadSyncCfg();
+    if(syncCfg.token){
+      setSyncUI('synced',syncCfg.lastSync?`Synced ${fmtSyncTime(syncCfg.lastSync)}.`:'Connected.');
+    }else{
+      setSyncUI('idle','Not connected. Using this browser only.');
+    }
+  }
+});
+// Pull latest from Gist when returning to tab or coming back online
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){
+    flushPendingSync();
+  }else if(syncCfg.token&&(Date.now()-lastRemotePull>15000||syncDirty)){
+    runSync(false);
+  }
+});
+addEventListener('online',()=>{if(syncCfg.token)runSync(false)});
+addEventListener('pagehide',flushPendingSync);
+
+stops();render();saveLocal();
+if(imported)$('msg').textContent=`Carried over ${imported} completed topics from your old trackers.`;
+if(syncCfg.token){
+  setSyncUI('synced',syncCfg.lastSync?`Last synced ${fmtSyncTime(syncCfg.lastSync)}. Checking…`:'Connected. Checking…');
+  runSync(false);
+}else{
+  setSyncUI('idle','Not connected. Using this browser only.');
+}
 </script>
 </body>
 </html>
